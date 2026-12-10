@@ -47,7 +47,7 @@
 <body>
 <main id="experience" class="scene" data-world="moon">
   <div class="aurora"></div><div id="stars" class="stars"></div><div id="particles" class="particles"></div><div class="moon"></div><div class="horizon"></div>
-  <nav class="topbar"><div class="brand">✦ Một điều thật đẹp ✦</div><div class="top-actions"><button id="soundButton" class="glass-btn" type="button">♫ Beautiful in White: Phát</button><button id="editButton" class="glass-btn" type="button" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">✎ Chỉnh sửa</button></div></nav>
+  <nav class="topbar"><div class="brand">✦ Một điều thật đẹp ✦</div><div class="top-actions"><button id="soundButton" class="glass-btn" type="button">♫ I Do: Phát</button><button id="editButton" class="glass-btn" type="button" onclick="document.getElementById('editor').scrollIntoView({behavior:'smooth'})">✎ Chỉnh sửa</button></div></nav>
   <section class="hero"><div id="heroInner" class="hero-inner">
     <div class="eyebrow">GỬI ĐẾN <span id="heroName">NGƯỜI MÌNH THƯƠNG</span></div>
     <h1 id="heroTitle">Có một điều<span>mình muốn nói với bạn</span></h1>
@@ -58,7 +58,7 @@
       <button id="seal" class="seal" type="button" aria-label="Mở lá thư">♥</button>
     </article></div>
     <div class="controls"><button id="openButton" class="primary" type="button">Mở lá thư tình ♥</button><button id="replayButton" class="secondary" type="button">↻ Bắt đầu lại</button></div>
-    <audio id="musicAudio" preload="none"><source src="beautiful-in-white.mp3" type="audio/mpeg">Trình duyệt này không hỗ trợ phát âm thanh.</audio>
+    <audio id="musicAudio" preload="none"><source src="I Do.mp3" type="audio/mpeg">Trình duyệt này không hỗ trợ phát âm thanh.</audio>
     <div class="choice-row"><button class="choice" data-response="yes" type="button">Mình cũng muốn 💖</button><button class="choice soft" data-response="time" type="button">Cho mình thêm thời gian 💌</button></div>
     <p id="response" class="response" aria-live="polite"></p>
   </div></section>
@@ -103,7 +103,7 @@ $("shareButton").addEventListener("click",async()=>{const url=location.href.spli
 $("downloadButton").addEventListener("click",()=>{const html="<!doctype html>\n"+document.documentElement.outerHTML.replace("const EMBEDDED=null;","const EMBEDDED="+JSON.stringify(state())+";");const blob=new Blob([html],{type:"text/html;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="thiep-to-tinh-4d.html";a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast("Đã tải bản thiệp HTML riêng để gửi.")});
 const musicAudio=$("musicAudio"), soundButton=$("soundButton");
 soundButton.addEventListener("click",()=>{if(musicAudio.paused){if(!stage.classList.contains("opened")){openLetter();return}musicAudio.play().catch(()=>toast("Không thể phát nhạc trên trình duyệt này."))}else musicAudio.pause()});
-musicAudio.addEventListener("play",()=>soundButton.textContent="⏸ Dừng Beautiful in White");musicAudio.addEventListener("pause",()=>soundButton.textContent="♫ Beautiful in White: Phát");musicAudio.addEventListener("ended",()=>soundButton.textContent="♫ Beautiful in White: Phát");function parallax(event){const rect=stage.getBoundingClientRect(),nx=(event.clientX-rect.left)/rect.width-.5,ny=(event.clientY-rect.top)/rect.height-.5,amount=state().motion/100;stage.style.setProperty("--mx",(-ny*8*amount)+"deg");stage.style.setProperty("--my",(nx*10*amount)+"deg");stage.style.setProperty("--px",(nx*-20*amount)+"px");stage.style.setProperty("--py",(ny*-14*amount)+"px");letter.style.transform=`rotateX(${ny*-5*amount}deg) rotateY(${nx*6*amount}deg)`}
+musicAudio.addEventListener("play",()=>soundButton.textContent="⏸ Dừng I Do");musicAudio.addEventListener("pause",()=>soundButton.textContent="♫ I Do: Phát");musicAudio.addEventListener("ended",()=>soundButton.textContent="♫ I Do: Phát");function parallax(event){const rect=stage.getBoundingClientRect(),nx=(event.clientX-rect.left)/rect.width-.5,ny=(event.clientY-rect.top)/rect.height-.5,amount=state().motion/100;stage.style.setProperty("--mx",(-ny*8*amount)+"deg");stage.style.setProperty("--my",(nx*10*amount)+"deg");stage.style.setProperty("--px",(nx*-20*amount)+"px");stage.style.setProperty("--py",(ny*-14*amount)+"px");letter.style.transform=`rotateX(${ny*-5*amount}deg) rotateY(${nx*6*amount}deg)`}
 stage.addEventListener("pointermove",parallax);stage.addEventListener("pointerleave",()=>{stage.style.setProperty("--mx","0deg");stage.style.setProperty("--my","0deg");stage.style.setProperty("--px","0px");stage.style.setProperty("--py","0px");letter.style.transform=""});
 if(EMBEDDED){apply(EMBEDDED)}
 const match=location.hash.match(/^#love=([^&]+)(?:&view=(guest))?$/);if(match){try{apply(decodeData(match[1]));if(match[2])document.body.classList.add("guest-mode")}catch{toast("Liên kết thiệp không hợp lệ.")}}
@@ -112,6 +112,7 @@ update();
 </script>
 </body>
 </html>
+
 
 
 
